@@ -7,7 +7,7 @@
   --color-muted-foreground: oklch(0.55 0.02 264.53);
   --color-border: oklch(0.89 0.005 264.53);
   --color-input: oklch(0.89 0.005 264.53);
-  --color-ring: oklch(0.70 0.15 264.53);
+  --color-ring: oklch(0.7 0.15 264.53);
   --color-card: oklch(1 0 0);
   --color-card-foreground: var(--color-foreground);
   --color-popover: oklch(1 0 0);
@@ -45,7 +45,7 @@
     --color-primary-foreground: oklch(0.205 0.065 264.128);
     --color-secondary: oklch(0.22 0.02 264.53);
     --color-secondary-foreground: oklch(0.93 0.01 264.53);
-    --color-accent: oklch(0.30 0.03 264.53);
+    --color-accent: oklch(0.3 0.03 264.53);
     --color-accent-foreground: oklch(0.93 0.01 264.53);
     --color-destructive: oklch(0.577 0.245 27.325);
     --color-destructive-foreground: oklch(0.93 0.01 264.53);

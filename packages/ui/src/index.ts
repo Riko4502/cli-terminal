@@ -1,14 +1,14 @@
-export { Button, buttonVariants } from './components/button';
-export type { ButtonProps } from './components/button';
+export { Button, buttonVariants } from "./components/button";
+export type { ButtonProps } from "./components/button";
 
-export { Input } from './components/input';
-export type { InputProps } from './components/input';
+export { Input } from "./components/input";
+export type { InputProps } from "./components/input";
 
-export { Label } from './components/label';
+export { Label } from "./components/label";
 
-export { Checkbox } from './components/checkbox';
+export { Checkbox } from "./components/checkbox";
 
-export { Switch } from './components/switch';
+export { Switch } from "./components/switch";
 
 export {
   Dialog,
@@ -21,7 +21,7 @@ export {
   DialogFooter,
   DialogTitle,
   DialogDescription,
-} from './components/dialog';
+} from "./components/dialog";
 
 export {
   Select,
@@ -34,16 +34,16 @@ export {
   SelectSeparator,
   SelectScrollUpButton,
   SelectScrollDownButton,
-} from './components/select';
+} from "./components/select";
 
-export { Tabs, TabsList, TabsTrigger, TabsContent } from './components/tabs';
+export { Tabs, TabsList, TabsTrigger, TabsContent } from "./components/tabs";
 
 export {
   Tooltip,
   TooltipTrigger,
   TooltipContent,
   TooltipProvider,
-} from './components/tooltip';
+} from "./components/tooltip";
 
 export {
   ToastProvider,
@@ -53,11 +53,11 @@ export {
   ToastDescription,
   ToastClose,
   ToastAction,
-} from './components/toast';
-export type { ToastProps, ToastActionElement } from './components/toast';
+} from "./components/toast";
+export type { ToastProps, ToastActionElement } from "./components/toast";
 
-export { Badge, badgeVariants } from './components/badge';
-export type { BadgeProps } from './components/badge';
+export { Badge, badgeVariants } from "./components/badge";
+export type { BadgeProps } from "./components/badge";
 
 export {
   DropdownMenu,
@@ -75,7 +75,7 @@ export {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuRadioGroup,
-} from './components/dropdown-menu';
+} from "./components/dropdown-menu";
 
 export {
   AlertDialog,
@@ -89,11 +89,11 @@ export {
   AlertDialogDescription,
   AlertDialogAction,
   AlertDialogCancel,
-} from './components/alert-dialog';
+} from "./components/alert-dialog";
 
-export { Popover, PopoverTrigger, PopoverContent } from './components/popover';
+export { Popover, PopoverTrigger, PopoverContent } from "./components/popover";
 
-export { Separator } from './components/separator';
+export { Separator } from "./components/separator";
 
 export {
   Sidebar,
@@ -110,4 +110,4 @@ export {
   SidebarMenuButton,
   SidebarRail,
   useSidebar,
-} from './components/sidebar';
+} from "./components/sidebar";
