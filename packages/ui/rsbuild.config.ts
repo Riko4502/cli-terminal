@@ -1,12 +1,14 @@
 import { defineConfig } from '@rsbuild/core';
 import { pluginReact } from '@rsbuild/plugin-react';
-import { pluginTailwindCss } from '@rsbuild/plugin-tailwindcss';
+import tailwindcss from '@tailwindcss/postcss';
+import path from 'node:path';
 
 export default defineConfig({
-  plugins: [pluginReact(), pluginTailwindCss()],
+  plugins: [pluginReact()],
   source: {
     entry: {
       index: './src/index.ts',
+      style: './src/index.css',
       'components/button': './src/components/button.tsx',
       'components/dialog': './src/components/dialog.tsx',
       'components/input': './src/components/input.tsx',
@@ -18,7 +20,6 @@ export default defineConfig({
       'components/toast': './src/components/toast.tsx',
       'components/badge': './src/components/badge.tsx',
       'components/dropdown-menu': './src/components/dropdown-menu.tsx',
-      'components/form': './src/components/form.tsx',
       'components/label': './src/components/label.tsx',
       'components/alert-dialog': './src/components/alert-dialog.tsx',
       'components/popover': './src/components/popover.tsx',
@@ -26,7 +27,13 @@ export default defineConfig({
       'components/sidebar': './src/components/sidebar.tsx',
     },
   },
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, 'src'),
+    },
+  },
   output: {
+    target: 'library',
     distPath: {
       root: './dist',
       js: './',
@@ -45,6 +52,11 @@ export default defineConfig({
     },
   },
   tools: {
+    postcss: {
+      postcssOptions: {
+        plugins: [tailwindcss()],
+      },
+    },
     rspack: {
       externals: ['react', 'react-dom', 'react/jsx-runtime'],
     },

@@ -56,10 +56,7 @@
       "import": "./dist/components/dropdown-menu.js",
       "types": "./dist/components/dropdown-menu.d.ts"
     },
-    "./components/form": {
-      "import": "./dist/components/form.js",
-      "types": "./dist/components/form.d.ts"
-    },
+
     "./components/label": {
       "import": "./dist/components/label.js",
       "types": "./dist/components/label.d.ts"
@@ -82,8 +79,9 @@
     }
   },
   "scripts": {
-    "build": "rsbuild build",
+    "build": "rsbuild build && node -e \"const fs=require('fs'),path=require('path');function removeHtml(dir){for(const f of fs.readdirSync(dir)){const fp=path.join(dir,f);if(fs.statSync(fp).isFile()&&f.endsWith('.html'))fs.unlinkSync(fp);else if(fs.statSync(fp).isDirectory())removeHtml(fp)}};removeHtml('dist')\"",
     "dev": "rsbuild build --watch",
+    "format": "biome format .",
     "clean": "rimraf dist"
   },
   "dependencies": {
@@ -108,9 +106,10 @@
     "zod": "^3.25.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
     "@rsbuild/core": "^2.3.10",
     "@rsbuild/plugin-react": "^2.1.1",
-    "@rsbuild/plugin-tailwindcss": "^2.0.5",
+    "@tailwindcss/postcss": "^4",
     "@tailwindcss/vite": "^4.3.3",
     "@types/react": "^19",
     "@types/react-dom": "^19",
