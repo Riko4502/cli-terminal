@@ -1,6 +1,6 @@
 module cli-terminal/backend
 
-go 1.26.5
+go 1.26.12
 
 require (
 	github.com/creack/pty v1.1.24
