@@ -2,6 +2,9 @@
   "name": "cli-terminal",
   "private": true,
   "packageManager": "pnpm@11.22.0",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build:all": "turbo run build",
     "dev": "turbo run dev",
