@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Веб-терминал (Frontend)
 
-## Getting Started
+Веб-интерфейс для подключения к удалённым серверам через SSH, RDP и VNC.
 
-First, run the development server:
+## Стек технологий
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Next.js 16** — фреймворк React с App Router
+- **React 19** — UI библиотека
+- **xterm.js** — компонент терминала в браузере
+- **Tailwind CSS 4** — стилизация
+- **Biome** — линтинг и форматирование
+- **Husky** — git hooks
+
+## Структура
+
+```
+apps/web/
+├── src/
+│   ├── app/
+│   │   ├── page.tsx          # Главная страница
+│   │   ├── layout.tsx        # Корневой layout
+│   │   └── globals.css       # Глобальные стили
+│   ├── components/
+│   │   ├── Terminal.tsx      # xterm.js терминал
+│   │   └── ConnectionForm.tsx # Форма подключения
+│   ├── lib/
+│   │   └── websocket.ts      # WebSocket клиент
+│   └── types/
+│       └── index.ts          # TypeScript типы
+├── biome.json                # Настройки Biome
+├── .husky/                   # Git hooks
+└── package.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Компоненты
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Terminal
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+xterm.js терминал с тёмной темой и поддержкой WebGL:
 
-## Learn More
+```tsx
+import { Terminal } from '@/components/Terminal';
 
-To learn more about Next.js, take a look at the following resources:
+<Terminal 
+  onInput={(data) => ws.sendInput(data)} 
+  onResize={(cols, rows) => ws.sendResize(cols, rows)} 
+/>
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### ConnectionForm
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Форма подключения к серверу:
 
-## Deploy on Vercel
+```tsx
+import { ConnectionForm } from '@/components/ConnectionForm';
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+<ConnectionForm 
+  onConnect={(params) => handleConnect(params)} 
+  loading={isLoading} 
+/>
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### WebSocket клиент
+
+Клиент для связи с бэкендом:
+
+```tsx
+import { TerminalWebSocket } from '@/lib/websocket';
+
+const ws = new TerminalWebSocket();
+await ws.connect((type, payload) => console.log(type, payload));
+ws.connectToServer({ host, port, user, password, type });
+```
+
+## Скрипты
+
+| Команда | Описание |
+|---------|----------|
+| `pnpm run dev` | Запуск dev-сервера (localhost:3000) |
+| `pnpm run build` | Сборка для продакшена |
+| `pnpm run lint` | Линтинг через Biome |
+| `pnpm run format` | Форматирование кода |
+
+## Переменные окружения
+
+| Переменная | Описание | По умолчанию |
+|------------|----------|--------------|
+| `NEXT_PUBLIC_API_URL` | URL бэкенда | `http://localhost:8080` |
+
+## Зависимости
+
+### Основные
+- `next` — фреймворк
+- `react`, `react-dom` — UI
+- `@xterm/xterm` — терминал
+- `@xterm/addon-fit` — автоподстройка размера
+- `@xterm/addon-web-links` — кликабельные ссылки
+- `@xterm/addon-webgl` — WebGL рендеринг
+
+### Dev
+- `@biomejs/biome` — линтинг
+- `husky` — git hooks
+- `tailwindcss` — стили
