@@ -1,5 +1,3 @@
-import { SessionType } from "@/types";
-
 export interface WebSocketMessage {
   type: string;
   payload?: Record<string, unknown>;
@@ -11,10 +9,9 @@ export class TerminalWebSocket {
   private reconnectAttempts = 0;
   private maxReconnectAttempts = 5;
   private reconnectDelay = 1000;
-  private listeners: Map<string, Set<Function>> = new Map();
 
-  constructor(apiUrl: string = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080') {
-    this.url = apiUrl.replace('http', 'ws');
+  constructor(apiUrl: string = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080") {
+    this.url = apiUrl.replace("http", "ws");
   }
 
   connect(onMessage: (type: string, payload?: Record<string, unknown>) => void) {
@@ -23,7 +20,6 @@ export class TerminalWebSocket {
         this.ws = new WebSocket(`${this.url}/ws`);
 
         this.ws.onopen = () => {
-          console.log('WebSocket connected');
           this.reconnectAttempts = 0;
           resolve();
         };
@@ -32,18 +28,14 @@ export class TerminalWebSocket {
           try {
             const msg: WebSocketMessage = JSON.parse(event.data);
             onMessage(msg.type, msg.payload);
-          } catch (err) {
-            console.error('Failed to parse message:', err);
-          }
+          } catch (_err) {}
         };
 
         this.ws.onerror = (err) => {
-          console.error('WebSocket error:', err);
           reject(err);
         };
 
         this.ws.onclose = () => {
-          console.log('WebSocket closed');
           this.attemptReconnect(onMessage);
         };
       } catch (err) {
@@ -54,13 +46,11 @@ export class TerminalWebSocket {
 
   private attemptReconnect(onMessage: (type: string, payload?: Record<string, unknown>) => void) {
     if (this.reconnectAttempts >= this.maxReconnectAttempts) {
-      console.error('Max reconnect attempts reached');
       return;
     }
 
     this.reconnectAttempts++;
-    const delay = this.reconnectDelay * Math.pow(2, this.reconnectAttempts - 1);
-    console.log(`Reconnecting in ${delay}ms (attempt ${this.reconnectAttempts})`);
+    const delay = this.reconnectDelay * 2 ** (this.reconnectAttempts - 1);
 
     setTimeout(() => {
       this.connect(onMessage).catch(() => {
@@ -71,7 +61,6 @@ export class TerminalWebSocket {
 
   send(type: string, payload?: Record<string, unknown>) {
     if (!this.ws || this.ws.readyState !== WebSocket.OPEN) {
-      console.error('WebSocket is not connected');
       return false;
     }
 
@@ -81,15 +70,15 @@ export class TerminalWebSocket {
   }
 
   connectToServer(params: Record<string, unknown>) {
-    return this.send('connect', params);
+    return this.send("connect", params);
   }
 
   sendInput(data: string) {
-    return this.send('input', { data });
+    return this.send("input", { data });
   }
 
   sendResize(cols: number, rows: number) {
-    return this.send('resize', { cols, rows });
+    return this.send("resize", { cols, rows });
   }
 
   disconnect() {

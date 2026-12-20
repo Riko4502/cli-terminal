@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { SessionType } from '@/types';
-import { useState, FormEvent } from 'react';
+import { type FormEvent, useState } from "react";
+import type { SessionType } from "@/types";
 
 interface ConnectionFormProps {
   onConnect: (params: {
@@ -15,23 +15,23 @@ interface ConnectionFormProps {
 }
 
 export function ConnectionForm({ onConnect, loading = false }: ConnectionFormProps) {
-  const [host, setHost] = useState('');
-  const [port, setPort] = useState('22');
-  const [user, setUser] = useState('');
-  const [password, setPassword] = useState('');
-  const [type, setType] = useState<SessionType>('ssh');
+  const [host, setHost] = useState("");
+  const [port, setPort] = useState("22");
+  const [user, setUser] = useState("");
+  const [password, setPassword] = useState("");
+  const [type, setType] = useState<SessionType>("ssh");
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
 
     if (!host || !user || !password) {
-      alert('Please fill in all fields');
+      alert("Please fill in all fields");
       return;
     }
 
     onConnect({
       host,
-      port: parseInt(port) || 22,
+      port: Number.parseInt(port, 10) || 22,
       user,
       password,
       type,
@@ -39,29 +39,37 @@ export function ConnectionForm({ onConnect, loading = false }: ConnectionFormPro
   };
 
   return (
-    <div className="min-h-screen bg-gray-900 flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-gray-800 rounded-lg shadow-xl p-8">
+    <div className="flex min-h-screen items-center justify-center bg-gray-900 p-4">
+      <div className="w-full max-w-md rounded-lg bg-gray-800 p-8 shadow-xl">
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-white mb-2">CLI Terminal</h1>
+          <h1 className="mb-2 text-3xl font-bold text-white">CLI Terminal</h1>
           <p className="text-gray-400">Connect to remote servers</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Connection Type */}
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">
+            <label
+              htmlFor="connection-type"
+              className="mb-2 block text-sm font-medium text-gray-300"
+            >
               Connection Type
             </label>
-            <div className="flex gap-2">
-              {(['ssh', 'rdp', 'vnc'] as const).map((t) => (
+            <div
+              id="connection-type"
+              className="flex gap-2"
+              role="radiogroup"
+              aria-label="Connection type"
+            >
+              {(["ssh", "rdp", "vnc"] as const).map((t) => (
                 <button
                   key={t}
                   type="button"
                   onClick={() => setType(t)}
-                  className={`flex-1 py-2 px-4 rounded-md text-sm font-medium transition-colors ${
+                  className={`flex-1 rounded-md px-4 py-2 text-sm font-medium transition-colors ${
                     type === t
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+                      ? "bg-blue-600 text-white"
+                      : "bg-gray-700 text-gray-300 hover:bg-gray-600"
                   }`}
                 >
                   {t.toUpperCase()}
@@ -72,7 +80,7 @@ export function ConnectionForm({ onConnect, loading = false }: ConnectionFormPro
 
           {/* Host */}
           <div>
-            <label htmlFor="host" className="block text-sm font-medium text-gray-300 mb-1">
+            <label htmlFor="host" className="mb-1 block text-sm font-medium text-gray-300">
               Host
             </label>
             <input
@@ -81,14 +89,14 @@ export function ConnectionForm({ onConnect, loading = false }: ConnectionFormPro
               value={host}
               onChange={(e) => setHost(e.target.value)}
               placeholder="example.com or 192.168.1.1"
-              className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full rounded-md border border-gray-600 bg-gray-700 px-4 py-2 text-white placeholder-gray-500 focus:border-transparent focus:ring-2 focus:ring-blue-500 focus:outline-none"
               required
             />
           </div>
 
           {/* Port */}
           <div>
-            <label htmlFor="port" className="block text-sm font-medium text-gray-300 mb-1">
+            <label htmlFor="port" className="mb-1 block text-sm font-medium text-gray-300">
               Port
             </label>
             <input
@@ -96,13 +104,13 @@ export function ConnectionForm({ onConnect, loading = false }: ConnectionFormPro
               type="number"
               value={port}
               onChange={(e) => setPort(e.target.value)}
-              className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full rounded-md border border-gray-600 bg-gray-700 px-4 py-2 text-white placeholder-gray-500 focus:border-transparent focus:ring-2 focus:ring-blue-500 focus:outline-none"
             />
           </div>
 
           {/* User */}
           <div>
-            <label htmlFor="user" className="block text-sm font-medium text-gray-300 mb-1">
+            <label htmlFor="user" className="mb-1 block text-sm font-medium text-gray-300">
               Username
             </label>
             <input
@@ -111,14 +119,14 @@ export function ConnectionForm({ onConnect, loading = false }: ConnectionFormPro
               value={user}
               onChange={(e) => setUser(e.target.value)}
               placeholder="root"
-              className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full rounded-md border border-gray-600 bg-gray-700 px-4 py-2 text-white placeholder-gray-500 focus:border-transparent focus:ring-2 focus:ring-blue-500 focus:outline-none"
               required
             />
           </div>
 
           {/* Password */}
           <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-300 mb-1">
+            <label htmlFor="password" className="mb-1 block text-sm font-medium text-gray-300">
               Password
             </label>
             <input
@@ -127,7 +135,7 @@ export function ConnectionForm({ onConnect, loading = false }: ConnectionFormPro
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full rounded-md border border-gray-600 bg-gray-700 px-4 py-2 text-white placeholder-gray-500 focus:border-transparent focus:ring-2 focus:ring-blue-500 focus:outline-none"
               required
             />
           </div>
@@ -136,13 +144,11 @@ export function ConnectionForm({ onConnect, loading = false }: ConnectionFormPro
           <button
             type="submit"
             disabled={loading}
-            className={`w-full py-3 px-4 rounded-md text-white font-medium transition-colors ${
-              loading
-                ? 'bg-gray-600 cursor-not-allowed'
-                : 'bg-blue-600 hover:bg-blue-700'
+            className={`w-full rounded-md px-4 py-3 font-medium text-white transition-colors ${
+              loading ? "cursor-not-allowed bg-gray-600" : "bg-blue-600 hover:bg-blue-700"
             }`}
           >
-            {loading ? 'Connecting...' : 'Connect'}
+            {loading ? "Connecting..." : "Connect"}
           </button>
         </form>
       </div>

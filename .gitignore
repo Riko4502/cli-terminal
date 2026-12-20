@@ -26,7 +26,6 @@ Thumbs.db
 .turbo
 
 # Go
-apps/backend/go.sum
 apps/backend/*.exe
 
 # Docker

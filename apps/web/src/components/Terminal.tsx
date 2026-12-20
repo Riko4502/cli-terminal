@@ -1,12 +1,11 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useCallback } from 'react';
-import { Terminal as XTerm } from '@xterm/xterm';
-import { FitAddon } from '@xterm/addon-fit';
-import { WebLinksAddon } from '@xterm/addon-web-links';
-import { WebglAddon } from '@xterm/addon-webgl';
-import { TERMINAL_THEME } from './constants';
-
+import { FitAddon } from "@xterm/addon-fit";
+import { WebLinksAddon } from "@xterm/addon-web-links";
+import { WebglAddon } from "@xterm/addon-webgl";
+import { Terminal as XTerm } from "@xterm/xterm";
+import { useCallback, useEffect, useRef } from "react";
+import { TERMINAL_THEME } from "./constants";
 
 interface TerminalProps {
   onInput?: (data: string) => void;
@@ -14,7 +13,7 @@ interface TerminalProps {
   className?: string;
 }
 
-export function Terminal({ onInput, onResize, className = '' }: TerminalProps) {
+export function Terminal({ onInput, onResize, className = "" }: TerminalProps) {
   const terminalRef = useRef<HTMLDivElement>(null);
   const xtermRef = useRef<XTerm | null>(null);
   const fitAddonRef = useRef<FitAddon | null>(null);
@@ -32,9 +31,7 @@ export function Terminal({ onInput, onResize, className = '' }: TerminalProps) {
 
     try {
       terminal.loadAddon(new WebglAddon());
-    } catch (e) {
-      console.warn('WebGL renderer not available, using canvas renderer');
-    }
+    } catch (_e) {}
 
     terminal.open(terminalRef.current);
     fitAddon.fit();
@@ -66,16 +63,13 @@ export function Terminal({ onInput, onResize, className = '' }: TerminalProps) {
       fitAddonRef.current?.fit();
     };
 
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   return (
-    <div
-      className={`terminal-container ${className}`}
-      style={{ height: '100%', width: '100%' }}
-    >
-      <div ref={terminalRef} style={{ height: '100%' }} />
+    <div className={`terminal-container ${className}`} style={{ height: "100%", width: "100%" }}>
+      <div ref={terminalRef} style={{ height: "100%" }} />
     </div>
   );
 }
