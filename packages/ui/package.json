@@ -79,7 +79,7 @@
     }
   },
   "scripts": {
-    "build": "rsbuild build && node -e \"const fs=require('fs'),path=require('path');function removeHtml(dir){for(const f of fs.readdirSync(dir)){const fp=path.join(dir,f);if(fs.statSync(fp).isFile()&&f.endsWith('.html'))fs.unlinkSync(fp);else if(fs.statSync(fp).isDirectory())removeHtml(fp)}};removeHtml('dist')\"",
+    "build": "rsbuild build",
     "dev": "rsbuild build --watch",
     "format": "biome format .",
     "clean": "rimraf dist"

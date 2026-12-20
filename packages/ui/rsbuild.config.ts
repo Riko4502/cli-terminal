@@ -33,7 +33,6 @@ export default defineConfig({
     },
   },
   output: {
-    target: 'library',
     distPath: {
       root: './dist',
       js: './',
@@ -50,6 +49,9 @@ export default defineConfig({
     cssModules: {
       auto: true,
     },
+  },
+  html: {
+    inject: false,
   },
   tools: {
     postcss: {
