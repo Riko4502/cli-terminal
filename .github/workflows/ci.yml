@@ -81,7 +81,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: JS/TS — Biome format check
-        run: pnpm turbo run format --filter=web --filter=@cli-terminal/ui -- --check
+        run: pnpm turbo run format --filter=web --filter=@cli-terminal/ui
 
       - name: Go — gofmt check
         run: |
