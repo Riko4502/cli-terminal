@@ -3,12 +3,6 @@
   "files": {
     "includes": ["**", "!!**/dist", "!!**/node_modules"]
   },
-  "vcs": {
-    "enabled": true,
-    "clientKind": "git",
-    "useIgnoreFile": true,
-    "defaultBranch": "main"
-  },
   "formatter": {
     "enabled": true,
     "indentStyle": "space",
