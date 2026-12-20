@@ -353,7 +353,7 @@ cd apps/api && go run cmd/server/main.go       # API
 # Quality
 pnpm run lint                   # All linting
 pnpm run format                 # All formatting
-cd apps/web && npx biome check .  # Frontend lint
+npx biome lint .  # Frontend lint
 cd apps/backend && go test ./...  # Backend tests
 
 # Docker

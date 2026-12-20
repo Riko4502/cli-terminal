@@ -185,7 +185,7 @@ pnpm run lint
 pnpm run format
 
 # Format frontend only
-cd apps/web && npx biome format --write .
+npx biome format --write .
 
 # Format backend only
 cd apps/backend && gofmt -w .
@@ -220,7 +220,7 @@ cd apps/backend && go test ./... -v
 ### TypeScript (Frontend)
 
 - **Formatting:** Biome (`npx biome format --write .`)
-- **Linting:** Biome (`npx biome check .`)
+- **Linting:** Biome (`npx biome lint .`)
 - **Naming:** camelCase for variables/functions, PascalCase for components/types
 - **Components:** Functional components with hooks, `'use client'` for client components
 - **Types:** Strict TypeScript, no `any`, use proper interfaces
