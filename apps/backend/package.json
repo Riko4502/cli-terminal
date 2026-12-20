@@ -1,0 +1,12 @@
+{
+  "name": "backend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "go run ./cmd/server",
+    "build": "go build -o dist/server ./cmd/server",
+    "lint": "go vet ./...",
+    "test": "go test ./...",
+    "clean": "go clean"
+  }
+}
