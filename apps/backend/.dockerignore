@@ -20,7 +20,6 @@ Thumbs.db
 *.dll
 *.so
 *.pkg
-*.sum
 vendor/
 
 # Test files
