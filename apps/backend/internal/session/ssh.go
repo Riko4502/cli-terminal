@@ -29,7 +29,7 @@ func NewSSHSession(s *Session) (*SSHSession, error) {
 	// For now, we create a local PTY session.
 	// In production, this would connect to a remote SSH server.
 	cmd := exec.Command("bash")
-	
+
 	ptmx, err := pty.Start(cmd)
 	if err != nil {
 		return nil, errors.SessionError(s.ID, err)

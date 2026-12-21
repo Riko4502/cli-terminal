@@ -23,7 +23,7 @@ type RDPSession struct {
 func NewRDPSession(s *Session) (*RDPSession, error) {
 	// TODO: Implement actual RDP proxy using websockify or noVNC
 	// For now, this is a placeholder
-	
+
 	logger.GetLogger().Warn("RDP session not yet implemented",
 		zap.String("sessionID", s.ID),
 		zap.String("host", s.Host),

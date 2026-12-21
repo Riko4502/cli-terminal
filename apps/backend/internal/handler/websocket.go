@@ -25,9 +25,9 @@ var upgrader = websocket.Upgrader{
 
 // WebSocketHandler handles WebSocket connections.
 type WebSocketHandler struct {
-	hub      *session.Hub
-	mu       sync.Mutex
-	clients  map[*websocket.Conn]string
+	hub     *session.Hub
+	mu      sync.Mutex
+	clients map[*websocket.Conn]string
 }
 
 // NewWebSocketHandler creates a new WebSocket handler.
@@ -164,7 +164,7 @@ func (h *WebSocketHandler) handleConnect(conn *websocket.Conn, msg *WebSocketMes
 
 	// Send success response
 	h.sendJSON(conn, WebSocketMessage{
-		Type: "connected",
+		Type:    "connected",
 		Payload: json.RawMessage(`{}`),
 	})
 }
@@ -205,7 +205,7 @@ func (h *WebSocketHandler) sendJSON(conn *websocket.Conn, msg WebSocketMessage) 
 // sendError sends an error message to the client.
 func (h *WebSocketHandler) sendError(conn *websocket.Conn, errMsg string) {
 	h.sendJSON(conn, WebSocketMessage{
-		Type: "error",
+		Type:    "error",
 		Payload: json.RawMessage(`{}`),
 	})
 }

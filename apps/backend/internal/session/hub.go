@@ -15,9 +15,9 @@ import (
 type SessionType string
 
 const (
-	SessionTypeSSH  SessionType = "ssh"
-	SessionTypeRDP  SessionType = "rdp"
-	SessionTypeVNC  SessionType = "vnc"
+	SessionTypeSSH SessionType = "ssh"
+	SessionTypeRDP SessionType = "rdp"
+	SessionTypeVNC SessionType = "vnc"
 )
 
 // Session represents an active remote connection.
@@ -34,8 +34,8 @@ type Session struct {
 
 // Hub manages all active sessions.
 type Hub struct {
-	sessions   map[string]*Session
-	mu         sync.RWMutex
+	sessions       map[string]*Session
+	mu             sync.RWMutex
 	sessionCounter atomic.Int64
 }
 
@@ -49,9 +49,9 @@ func NewHub() *Hub {
 // CreateSession creates a new session with a cancellable context.
 func (h *Hub) CreateSession(ctx context.Context, sessionType SessionType, host string, port int, user string) (*Session, error) {
 	id := h.generateSessionID()
-	
+
 	sessionCtx, cancel := context.WithCancel(ctx)
-	
+
 	s := &Session{
 		ID:        id,
 		Type:      sessionType,
@@ -82,7 +82,7 @@ func (h *Hub) CreateSession(ctx context.Context, sessionType SessionType, host s
 func (h *Hub) GetSession(id string) (*Session, bool) {
 	h.mu.RLock()
 	defer h.mu.RUnlock()
-	
+
 	s, exists := h.sessions[id]
 	return s, exists
 }
