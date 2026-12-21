@@ -12,8 +12,8 @@ permissions:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_BACKEND: ${{ github.repository }}/backend
-  IMAGE_WEB: ${{ github.repository }}/web
+  IMAGE_BACKEND: ${{ github.repository | lower }}/backend
+  IMAGE_WEB: ${{ github.repository | lower }}/web
 
 jobs:
   # ──────────────────────────────────────────────
