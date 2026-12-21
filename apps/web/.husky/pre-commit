@@ -1,4 +1,17 @@
 #!/bin/sh
 . "$(dirname "$0")/_/husky.sh"
 
+# ──────────────────────────────────────────────
+# Go formatting (backend)
+# ──────────────────────────────────────────────
+if command -v gofmt >/dev/null 2>&1; then
+  cd apps/backend
+  gofmt -w internal/ cmd/
+  cd ../..
+fi
+
+# ──────────────────────────────────────────────
+# JS/TS formatting & linting (web + ui)
+# ──────────────────────────────────────────────
+npx biome format --write .
 npx biome check --fix .

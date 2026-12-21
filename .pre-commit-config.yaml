@@ -1,0 +1,30 @@
+repos:
+  # ──────────────────────────────────────────────
+  # Go formatting
+  # ──────────────────────────────────────────────
+  - repo: https://github.com/dnephin/pre-commit-golang
+    rev: v1.2.0
+    hooks:
+      - id: gofmt
+        args: ['-w', '.']
+
+  # ──────────────────────────────────────────────
+  # JS/TS formatting & linting
+  # ──────────────────────────────────────────────
+  - repo: local
+    hooks:
+      - id: biome-format
+        name: biome format
+        entry: pnpm biome format --write .
+        language: system
+        pass_filenames: false
+        files: \.(ts|tsx|js|jsx|mjs)$
+        stages: [pre-commit]
+
+      - id: biome-lint
+        name: biome lint
+        entry: pnpm biome check --fix .
+        language: system
+        pass_filenames: false
+        files: \.(ts|tsx|js|jsx|mjs)$
+        stages: [pre-commit]
