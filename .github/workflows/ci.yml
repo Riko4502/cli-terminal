@@ -12,8 +12,8 @@ permissions:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_BACKEND: ${{ github.repository | lower }}/backend
-  IMAGE_WEB: ${{ github.repository | lower }}/web
+  IMAGE_BACKEND: ghcr.io/riko4502/cli-terminal/backend
+  IMAGE_WEB: ghcr.io/riko4502/cli-terminal/web
 
 jobs:
   # ──────────────────────────────────────────────
