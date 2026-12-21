@@ -12,6 +12,7 @@ CLI Terminal is a web-based terminal for connecting to remote servers via SSH, R
 | **Backend (Core)** | [docs/architecture/backend.md](./architecture/backend.md) |
 | **Realtime Service** | [docs/architecture/realtime-service.md](./architecture/realtime-service.md) |
 | **API Layer** | [docs/architecture/api-layer.md](./architecture/api-layer.md) |
+| **Deployment & CI/CD** | [docs/deployment.md](./deployment.md) |
 
 ## Architecture
 
@@ -92,9 +93,12 @@ cli-terminal/
 │   │   ├── package.json
 │   │   ├── next.config.ts
 │   │   ├── biome.json
+│   │   ├── .dockerignore
 │   │   └── tsconfig.json
 │   │
-│   ├── backend/                # Legacy monolith (deprecated)
+│   ├── backend/                # Core backend (Go)
+│   │   ├── Dockerfile
+│   │   └── .dockerignore
 │   ├── realtime/               # NEW: WebSocket service
 │   └── api/                    # NEW: REST API service
 │
@@ -298,6 +302,22 @@ cd apps/backend && go test ./... -v
 
 ## Deployment
 
+### Docker Images
+
+| Service | Image | Port | Dockerfile |
+|---------|-------|------|------------|
+| **Backend** | `ghcr.io/<repo>/backend` | 8080 | `apps/backend/Dockerfile` |
+| **Web** | `ghcr.io/<repo>/web` | 3000 | `apps/web/Dockerfile` |
+
+**Теги:**
+- `1.0.0` — точная версия (при релизе)
+- `latest` — последний релиз
+- `build` / `scan` — CI (не публикуется)
+
+**Версионирование:** SemVer без префикса `v` (например: `1.0.0`, `1.1.0`, `1.0.1`)
+
+**Информация:** [docs/deployment.md](./deployment.md)
+
 ### Docker Compose (Local)
 
 ```yaml
@@ -315,6 +335,25 @@ services:
 - **Config:** ConfigMaps + Secrets
 - **Storage:** PersistentVolume for SQLite (API Layer)
 - **TLS:** cert-manager for automatic HTTPS
+
+### CI/CD (GitHub Actions)
+
+**CI Pipeline** (push/PR в main, master, develop):
+```
+lint → format → build → test → docker-build → docker-test → security
+```
+
+**Release Pipeline** (push тега `1.*.*` на main):
+```
+version → docker-release (GHCR) → github-release
+```
+
+**Security Scanning:**
+- `pnpm audit` — JS-зависимости
+- `govulncheck` — Go-зависимости
+- Trivy — Docker-образы (CRITICAL, HIGH)
+
+Подробности: [docs/deployment.md](./deployment.md)
 
 ## Roadmap
 
@@ -356,6 +395,22 @@ services:
 
 ## Quick Reference
 
+### Docker Commands
+
+```bash
+# Build & start all services
+pnpm run docker:build && pnpm run docker:up
+
+# View logs
+pnpm run docker:logs
+
+# Stop services
+pnpm run docker:down
+
+# Create release (builds + publishes Docker images)
+git tag 1.0.0 && git push origin 1.0.0
+```
+
 ### Key Commands
 
 ```bash
@@ -380,12 +435,15 @@ pnpm run docker:up
 ```
 AGENTS.md              ← You are here (AI agent instructions)
 docs/ARCHITECTURE.md   ← This file (project overview)
+docs/deployment.md     ← Docker & CI/CD guide
 docs/architecture/     ← Per-service architecture docs
 docs/tasks/            ← Implementation tasks
 apps/web/              ← Frontend
-apps/realtime/         ← WebSocket service
-apps/api/              ← REST API service
+apps/web/Dockerfile    ← Web Docker image
+apps/backend/          ← Backend
+apps/backend/Dockerfile← Backend Docker image
 docker-compose.yml     ← Docker services
+.github/workflows/     ← CI/CD pipelines
 turbo.json             ← Turborepo config
 ```
 

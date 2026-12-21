@@ -1,4 +1,4 @@
-# Build stage
+# ── Build stage ──
 FROM golang:1.22-alpine AS builder
 
 WORKDIR /app
@@ -13,22 +13,32 @@ RUN go mod download
 # Copy source code
 COPY . .
 
-# Build
-RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o server ./cmd/server
+# Build with version info
+ARG VERSION=dev
+ARG COMMIT_SHA=unknown
+RUN CGO_ENABLED=0 GOOS=linux go build \
+    -ldflags="-s -w -X main.version=${VERSION} -X main.commitSHA=${COMMIT_SHA}" \
+    -a -installsuffix cgo -o server ./cmd/server
 
-# Runtime stage
-FROM alpine:latest
+# ── Production stage ──
+FROM alpine:3.20
+
+# Labels for image metadata
+LABEL org.opencontainers.image.source="https://github.com/cli-terminal/cli-terminal"
+LABEL org.opencontainers.image.description="CLI Terminal Backend Service"
+
+# Install bash for PTY
+RUN apk add --no-cache bash && \
+    addgroup -S appgroup && \
+    adduser -S appuser -G appgroup
 
 WORKDIR /app
 
-# Install bash for PTY
-RUN apk add --no-cache bash
-
 # Copy binary
-COPY --from=builder /app/server .
+COPY --from=builder --chown=appuser:appgroup /app/server .
 
-# Expose port
+USER appuser
+
 EXPOSE 8080
 
-# Run
 CMD ["./server"]

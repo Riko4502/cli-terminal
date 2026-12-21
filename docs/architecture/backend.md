@@ -287,6 +287,48 @@ func (e *AppError) Unwrap() error { return e.Cause }
 | v2 | PostgreSQL | Multiple instances, shared history |
 | v3 | Redis (sessions) + PostgreSQL (history) | Horizontal scaling |
 
+## Docker
+
+### Dockerfile
+
+Multi-stage build для минимизации размера образа:
+
+| Stage | Base | Purpose |
+|-------|------|---------|
+| `builder` | `golang:1.22-alpine` | Компиляция с ldflags |
+| `production` | `alpine:3.20` | Runtime, non-root user |
+
+**Version injection:**
+```bash
+docker build \
+  --build-arg VERSION=1.0.0 \
+  --build-arg COMMIT_SHA=abc123 \
+  -t ghcr.io/cli-terminal/backend:1.0.0 \
+  ./apps/backend
+```
+
+Версия логируется при старте:
+```json
+{"level":"info","msg":"starting server","version":"1.0.0","commit":"abc123"}
+```
+
+**Security:**
+- Non-root user (`appuser`)
+- `glibc` не нужен — static binary (`CGO_ENABLED=0`)
+- `.dockerignore` исключает test files и vendor
+
+### Образ
+
+| Параметр | Значение |
+|----------|----------|
+| Registry | `ghcr.io/<repo>/backend` |
+| Теги | `1.0.0`, `latest` |
+| Размер | ~30MB (alpine + binary) |
+| Порт | 8080 |
+| User | `appuser` (non-root) |
+
+Подробности: [docs/deployment.md](../deployment.md)
+
 ## Зависимости между сервисами
 
 ```

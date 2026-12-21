@@ -345,6 +345,37 @@ Browser Tab
 | Component | Testing Library | Terminal, ConnectionForm, TabBar |
 | E2E | Playwright | Полный цикл: connect → input → disconnect |
 
+## Docker
+
+### Dockerfile
+
+Multi-stage build для минимизации размера образа:
+
+| Stage | Base | Purpose |
+|-------|------|---------|
+| `deps` | `node:22-alpine` | Установка зависимостей pnpm |
+| `builder` | `node:22-alpine` | Сборка Next.js |
+| `runner` | `node:22-alpine` | Production, standalone output |
+
+**Требования:**
+- `next.config.ts`: `output: 'standalone'`
+- pnpm workspace: `pnpm-workspace.yaml`
+
+**Размер образа:**
+- ~150MB (node:22-alpine + standalone output)
+
+### Образ
+
+| Параметр | Значение |
+|----------|----------|
+| Registry | `ghcr.io/<repo>/web` |
+| Теги | `1.0.0`, `latest` |
+| Размер | ~150MB |
+| Порт | 3000 |
+| User | `nextjs` (non-root) |
+
+Подробности: [docs/deployment.md](../deployment.md)
+
 ## Зависимости между сервисами
 
 ```

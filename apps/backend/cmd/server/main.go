@@ -17,6 +17,12 @@ import (
 	"go.uber.org/zap"
 )
 
+var (
+	version    = "dev"
+	commitSHA  = "unknown"
+	buildDate  = "unknown"
+)
+
 func main() {
 	// Initialize logger
 	if err := logger.Init("info"); err != nil {
@@ -31,6 +37,9 @@ func main() {
 	}
 
 	logger.GetSugared().Infow("starting server",
+		"version", version,
+		"commit", commitSHA,
+		"buildDate", buildDate,
 		"host", cfg.Server.Host,
 		"port", cfg.Server.Port,
 		"logLevel", cfg.LogLevel,
