@@ -25,7 +25,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
         with:
-          version-file: '.pnpm-version'
+          version_file: true
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -36,7 +36,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v7
         with:
-          go-version-file: '.go-version'
+          go-version-file: 'apps/backend/go.mod'
           cache: true
 
       - name: Install dependencies
@@ -63,7 +63,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
         with:
-          version-file: '.pnpm-version'
+          version_file: true
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -74,7 +74,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v7
         with:
-          go-version-file: '.go-version'
+          go-version-file: 'apps/backend/go.mod'
           cache: true
 
       - name: Install dependencies
@@ -105,7 +105,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
         with:
-          version-file: '.pnpm-version'
+          version_file: true
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -116,7 +116,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v7
         with:
-          go-version-file: '.go-version'
+          go-version-file: 'apps/backend/go.mod'
           cache: true
 
       - name: Install dependencies
@@ -138,7 +138,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
         with:
-          version-file: '.pnpm-version'
+          version_file: true
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -149,7 +149,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v7
         with:
-          go-version-file: '.go-version'
+          go-version-file: 'apps/backend/go.mod'
           cache: true
 
       - name: Install dependencies
@@ -183,7 +183,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
         with:
-          version-file: '.pnpm-version'
+          version_file: true
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
@@ -210,7 +210,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v7
         with:
-          go-version-file: '.go-version'
+          go-version-file: 'apps/backend/go.mod'
           cache: true
 
       - name: Install govulncheck
