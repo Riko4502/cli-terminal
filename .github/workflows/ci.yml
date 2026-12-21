@@ -190,8 +190,8 @@ jobs:
       - name: Build backend image
         uses: docker/build-push-action@v6
         with:
-          context: .
-          file: ./apps/backend/Dockerfile
+          context: ./apps/backend
+          file: Dockerfile
           push: false
           load: true
           tags: ${{ env.REGISTRY }}/${{ env.IMAGE_BACKEND }}:build
@@ -225,8 +225,8 @@ jobs:
       - name: Build backend image
         uses: docker/build-push-action@v6
         with:
-          context: .
-          file: ./apps/backend/Dockerfile
+          context: ./apps/backend
+          file: Dockerfile
           push: false
           load: true
           tags: ${{ env.REGISTRY }}/${{ env.IMAGE_BACKEND }}:build
@@ -322,8 +322,8 @@ jobs:
       - name: Build backend image for scanning
         uses: docker/build-push-action@v6
         with:
-          context: .
-          file: ./apps/backend/Dockerfile
+          context: ./apps/backend
+          file: Dockerfile
           push: false
           load: true
           tags: ${{ env.REGISTRY }}/${{ env.IMAGE_BACKEND }}:scan
