@@ -1,5 +1,5 @@
-import * as React from "react";
 import { PanelLeft } from "lucide-react";
+import * as React from "react";
 import { cn } from "../../lib/utils";
 import { Button } from "../button";
 
@@ -224,17 +224,17 @@ SidebarRail.displayName = "SidebarRail";
 
 export {
   Sidebar,
-  SidebarProvider,
-  SidebarTrigger,
-  SidebarHeader,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
-  SidebarGroupLabel,
   SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
   SidebarMenu,
-  SidebarMenuItem,
   SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
   SidebarRail,
+  SidebarTrigger,
   useSidebar,
 };

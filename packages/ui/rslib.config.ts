@@ -1,33 +1,32 @@
-
-import { defineConfig } from '@rslib/core';
-import { pluginReact } from '@rsbuild/plugin-react';
-import tailwindcss from '@tailwindcss/postcss';
+import { pluginReact } from "@rsbuild/plugin-react";
+import { defineConfig } from "@rslib/core";
+import tailwindcss from "@tailwindcss/postcss";
 
 export default defineConfig({
   lib: [
     {
-      format: 'esm',
+      format: "esm",
       dts: true,
     },
   ],
 
   source: {
     entry: {
-      index: './src/index.ts',
+      index: "./src/index.ts",
     },
   },
 
   plugins: [pluginReact()],
 
   output: {
-    target: 'web',
+    target: "web",
     distPath: {
-      root: 'dist',
+      root: "dist",
     },
     copy: [
       {
-        from: 'src/styles/index.css',
-        to: 'index.css',
+        from: "src/styles/index.css",
+        to: "index.css",
       },
     ],
   },

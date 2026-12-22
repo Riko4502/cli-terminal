@@ -93,10 +93,14 @@ function ToastItemComponent({
         {statusIcon[toast.status ?? "info"]}
         <div className="flex-1 space-y-1">
           {toast.title && (
-            <ToastPrimitives.Title className="text-sm font-semibold">{toast.title}</ToastPrimitives.Title>
+            <ToastPrimitives.Title className="text-sm font-semibold">
+              {toast.title}
+            </ToastPrimitives.Title>
           )}
           {toast.description && (
-            <ToastPrimitives.Description className="text-gray-400">{toast.description}</ToastPrimitives.Description>
+            <ToastPrimitives.Description className="text-gray-400">
+              {toast.description}
+            </ToastPrimitives.Description>
           )}
         </div>
         <ToastPrimitives.Close
@@ -106,9 +110,7 @@ function ToastItemComponent({
           <X className="h-3 w-3" />
         </ToastPrimitives.Close>
       </div>
-      {toast.action && (
-        <div className="ml-auto pt-1">{toast.action}</div>
-      )}
+      {toast.action && <div className="ml-auto pt-1">{toast.action}</div>}
     </ToastPrimitives.Root>
   );
 }
@@ -133,11 +135,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         {children}
 
         {toasts.map((toast) => (
-          <ToastItemComponent
-            key={toast.id}
-            toast={toast}
-            dismiss={dismissToast}
-          />
+          <ToastItemComponent key={toast.id} toast={toast} dismiss={dismissToast} />
         ))}
 
         <ToastViewport className="fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 md:max-w-[420px]" />
