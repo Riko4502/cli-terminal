@@ -96,9 +96,7 @@ function ToastItemComponent({
   return (
     <ToastPrimitives.Root
       key={toast.id}
-      variant={variant}
       duration={toast.duration}
-      action={toast.action}
       className={cn(toastVariants({ variant }), "border-gray-700 bg-gray-800 text-white")}
     >
       <div className="flex items-start gap-3">
@@ -118,6 +116,9 @@ function ToastItemComponent({
           <X className="h-3 w-3" />
         </ToastPrimitives.Close>
       </div>
+      {toast.action && (
+        <div className="ml-auto pt-1">{toast.action}</div>
+      )}
     </ToastPrimitives.Root>
   );
 }

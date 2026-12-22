@@ -1,9 +1,9 @@
 "use client";
 
+import { useToast } from "@packages/ui";
 import { useCallback, useState } from "react";
 import { ConnectionForm } from "@/components/ConnectionForm";
 import { Terminal } from "@/components/Terminal";
-import { useToast } from "@packages/ui";
 import { TerminalWebSocket } from "@/lib/websocket";
 
 type ViewMode = "form" | "terminal" | "rdp";
@@ -23,7 +23,11 @@ export default function Home() {
         terminalWebSocket.connectToServer(params);
         setViewMode(params.type === "ssh" ? "terminal" : "rdp");
       } catch (_err) {
-        toast.push({ status: "error", title: "Connection failed", description: "Please check your connection settings." });
+        toast.push({
+          status: "error",
+          title: "Connection failed",
+          description: "Please check your connection settings.",
+        });
       } finally {
         setWsLoading(false);
       }

@@ -1,6 +1,7 @@
 # Dependencies
 node_modules
 apps/*/node_modules
+.gigacode_vsc
 
 # Build outputs
 apps/*/dist

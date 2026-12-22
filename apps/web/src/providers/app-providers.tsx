@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import type { ReactNode } from "react";
 import { ToastContainer } from "@packages/ui";
+import type { ReactNode } from "react";
 
 interface AppProvidersProps {
   children: ReactNode;

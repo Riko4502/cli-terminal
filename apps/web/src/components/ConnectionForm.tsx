@@ -1,7 +1,7 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
 import { useToast } from "@packages/ui";
+import { type FormEvent, useState } from "react";
 import type { SessionType } from "@/types";
 
 interface ConnectionFormProps {
@@ -38,7 +38,11 @@ export function ConnectionForm({ onConnect, loading = false }: ConnectionFormPro
       type,
     });
 
-    toast.push({ status: "info", title: "Connecting", description: `Establishing ${type.toUpperCase()} connection...` });
+    toast.push({
+      status: "info",
+      title: "Connecting",
+      description: `Establishing ${type.toUpperCase()} connection...`,
+    });
   };
 
   return (
