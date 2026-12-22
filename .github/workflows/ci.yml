@@ -47,7 +47,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: JS/TS — Biome lint
-        run: pnpm turbo run lint --filter=web --filter=@cli-terminal/ui
+        run: pnpm turbo run lint --filter=web --filter=@packages/ui
 
       - name: Go — go vet
         run: |
@@ -85,7 +85,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: JS/TS — Biome format check
-        run: pnpm turbo run format --filter=web --filter=@cli-terminal/ui
+        run: pnpm turbo run format --filter=web --filter=@packages/ui
 
       - name: Go — gofmt check
         run: |
@@ -160,7 +160,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Run JS/TS tests
-        run: pnpm turbo run test --filter=web --filter=@cli-terminal/ui
+        run: pnpm turbo run test --filter=web --filter=@packages/ui
 
       - name: Run Go tests
         run: |

@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
+import { useToast } from "@packages/ui";
 import type { SessionType } from "@/types";
 
 interface ConnectionFormProps {
@@ -15,6 +16,7 @@ interface ConnectionFormProps {
 }
 
 export function ConnectionForm({ onConnect, loading = false }: ConnectionFormProps) {
+  const toast = useToast();
   const [host, setHost] = useState("");
   const [port, setPort] = useState("22");
   const [user, setUser] = useState("");
@@ -25,7 +27,6 @@ export function ConnectionForm({ onConnect, loading = false }: ConnectionFormPro
     e.preventDefault();
 
     if (!host || !user || !password) {
-      alert("Please fill in all fields");
       return;
     }
 
@@ -36,6 +37,8 @@ export function ConnectionForm({ onConnect, loading = false }: ConnectionFormPro
       password,
       type,
     });
+
+    toast.push({ status: "info", title: "Connecting", description: `Establishing ${type.toUpperCase()} connection...` });
   };
 
   return (

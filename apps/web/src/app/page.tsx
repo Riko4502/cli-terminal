@@ -3,11 +3,13 @@
 import { useCallback, useState } from "react";
 import { ConnectionForm } from "@/components/ConnectionForm";
 import { Terminal } from "@/components/Terminal";
+import { useToast } from "@packages/ui";
 import { TerminalWebSocket } from "@/lib/websocket";
 
 type ViewMode = "form" | "terminal" | "rdp";
 
 export default function Home() {
+  const toast = useToast();
   const [viewMode, setViewMode] = useState<ViewMode>("form");
   const [wsLoading, setWsLoading] = useState(false);
   const [terminalWebSocket] = useState(() => new TerminalWebSocket());
@@ -21,12 +23,12 @@ export default function Home() {
         terminalWebSocket.connectToServer(params);
         setViewMode(params.type === "ssh" ? "terminal" : "rdp");
       } catch (_err) {
-        alert("Failed to connect. Please check your connection settings.");
+        toast.push({ status: "error", title: "Connection failed", description: "Please check your connection settings." });
       } finally {
         setWsLoading(false);
       }
     },
-    [terminalWebSocket],
+    [terminalWebSocket, toast],
   );
 
   const handleInput = useCallback(
