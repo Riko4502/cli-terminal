@@ -1,6 +1,6 @@
 "use client";
 
-import { ToastContainer } from "@packages/ui";
+import { ToastProvider } from "@packages/ui";
 import type { ReactNode } from "react";
 
 interface AppProvidersProps {
@@ -20,14 +20,14 @@ export function AppProviders({ children }: AppProvidersProps) {
   return (
     <>
       {/* Toast — глобальный слой уведомлений */}
-      <ToastContainer />
+      <ToastProvider>
+        {children}
+      </ToastProvider>
 
       {/* Здесь будут другие контексты:
        * <ThemeContext.Provider value={...}>
        * <SettingsContext.Provider value={...}>
        */}
-
-      {children}
     </>
   );
 }

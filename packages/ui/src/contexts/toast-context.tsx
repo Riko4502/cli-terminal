@@ -38,7 +38,6 @@ function useToastContext(): ToastApi {
 
 // ─── Toast Primitives ────────────────────────────────────────────────────────
 
-const ToastProvider = ToastPrimitives.Provider;
 const ToastViewport = ToastPrimitives.Viewport;
 
 const toastVariants = cva(
@@ -64,15 +63,6 @@ const toastVariants = cva(
 );
 
 // ─── Provider ────────────────────────────────────────────────────────────────
-
-export function ToastContainer() {
-  return (
-    <ToastProvider duration={5000} swipeDirection="right">
-      <Toasts />
-      <ToastViewport className="fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 md:max-w-[420px]" />
-    </ToastProvider>
-  );
-}
 
 export function useToast(): ToastApi {
   return useToastContext();
@@ -123,7 +113,7 @@ function ToastItemComponent({
   );
 }
 
-function Toasts() {
+export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
   const push = useCallback((options: ToastOptions) => {
@@ -139,9 +129,19 @@ function Toasts() {
 
   return (
     <ToastContext.Provider value={value}>
-      {toasts.map((toast) => (
-        <ToastItemComponent key={toast.id} toast={toast} dismiss={dismissToast} />
-      ))}
+      <ToastPrimitives.Provider duration={5000} swipeDirection="right">
+        {children}
+
+        {toasts.map((toast) => (
+          <ToastItemComponent
+            key={toast.id}
+            toast={toast}
+            dismiss={dismissToast}
+          />
+        ))}
+
+        <ToastViewport className="fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 md:max-w-[420px]" />
+      </ToastPrimitives.Provider>
     </ToastContext.Provider>
   );
 }
