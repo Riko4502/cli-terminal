@@ -20,9 +20,7 @@ export function AppProviders({ children }: AppProvidersProps) {
   return (
     <>
       {/* Toast — глобальный слой уведомлений */}
-      <ToastProvider>
-        {children}
-      </ToastProvider>
+      <ToastProvider>{children}</ToastProvider>
 
       {/* Здесь будут другие контексты:
        * <ThemeContext.Provider value={...}>
