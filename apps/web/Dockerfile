@@ -28,7 +28,8 @@ RUN pnpm install --frozen-lockfile
 
 # Build web app
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN pnpm --filter=web build
+RUN pnpm turbo run build --filter=web^... && \
+    pnpm --filter web build
 
 # ── Stage 3: Production ──
 FROM node:22-alpine AS runner
