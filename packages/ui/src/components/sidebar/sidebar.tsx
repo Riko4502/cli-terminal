@@ -47,7 +47,7 @@ const Sidebar = React.forwardRef<
     return (
       <div
         className={cn(
-          "flex h-full w-[300px] flex-col border-r bg-card text-card-foreground",
+          "bg-card text-card-foreground flex h-full w-[300px] flex-col border-r",
           className,
         )}
         ref={ref}
@@ -60,7 +60,7 @@ const Sidebar = React.forwardRef<
     return (
       <div
         className={cn(
-          "group flex h-full w-16 flex-col border-r bg-card text-card-foreground transition-all duration-300",
+          "group bg-card text-card-foreground flex h-full w-16 flex-col border-r transition-all duration-300",
           isOpen && "w-[300px]",
           className,
         )}
@@ -73,7 +73,7 @@ const Sidebar = React.forwardRef<
   return (
     <div
       className={cn(
-        "fixed inset-y-0 left-0 z-50 flex h-full w-72 flex-col border-r bg-card text-card-foreground transition-transform duration-300 md:relative md:translate-x-0",
+        "bg-card text-card-foreground fixed inset-y-0 left-0 z-50 flex h-full w-72 flex-col border-r transition-transform duration-300 md:relative md:translate-x-0",
         !isOpen && "-translate-x-full md:translate-x-0",
         className,
       )}
@@ -141,7 +141,7 @@ const SidebarGroupLabel = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "mb-2 flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-muted-foreground outline-none ring-sidebar-ring transition-[margin,opa] duration-200 ease-linear focus:ring-2 group/sidebar-group has-[[data-state=expand]]:mb-0",
+      "text-muted-foreground ring-sidebar-ring group/sidebar-group mb-2 flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium transition-[margin,opa] duration-200 ease-linear outline-none focus:ring-2 has-[[data-state=expand]]:mb-0",
       className,
     )}
     {...props}
@@ -178,7 +178,7 @@ const SidebarMenuButton = React.forwardRef<
     tooltip?: string | React.ReactNode;
   }
 >(({ className, asChild = false, isActive = false, tooltip, ...props }, ref) => {
-  const { isOpen } = useSidebar();
+  const { isOpen: _isOpen } = useSidebar();
 
   const Comp = asChild ? "button" : "button";
 
@@ -186,7 +186,7 @@ const SidebarMenuButton = React.forwardRef<
     <Comp
       ref={ref}
       className={cn(
-        "flex h-8 w-full items-center gap-2 overflow-hidden rounded-md px-2 text-left text-sm outline-none ring-sidebar-ring transition-[color,background-color] hover:bg-accent hover:text-accent-foreground focus-visible:ring-2",
+        "ring-sidebar-ring hover:bg-accent hover:text-accent-foreground flex h-8 w-full items-center gap-2 overflow-hidden rounded-md px-2 text-left text-sm transition-[color,background-color] outline-none focus-visible:ring-2",
         isActive && "bg-accent text-accent-foreground",
         !isActive && "text-foreground",
         className,
@@ -211,7 +211,7 @@ const SidebarRail = React.forwardRef<HTMLButtonElement, React.ComponentProps<"bu
       <button
         ref={ref}
         className={cn(
-          "absolute right-2 top-1/2 h-full -translate-y-1/2 w-1 group-data-[collapsible=offcanvas]:group-hover:translate-x-0 transition-colors duration-200",
+          "absolute top-1/2 right-2 h-full w-1 -translate-y-1/2 transition-colors duration-200 group-data-[collapsible=offcanvas]:group-hover:translate-x-0",
           className,
         )}
         onClick={() => setIsOpen(!isOpen)}
